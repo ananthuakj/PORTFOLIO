@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ananthakrishnan J | Full Stack Developer</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+   
+
+<!-- <script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+</script>
+<script type="text/javascript">
+   (function(){
+      emailjs.init({
+        publicKey: "9H0LpNV0pYf4ftVs8",
+      });
+   })();
+</script>
+
+    <script type="text/javascript">
+        window.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('contactForm');
+
+            if (!form) {
+                console.error('contactForm not found');
+                return;
+            }
+            form.addEventListener('submit', function (event) {
+                event.preventDefault();
+
+                emailjs.sendForm(
+                    'service_rh0e39h', 'template_22h2678',
+                    this
+                ).then(() => {
+                    console.log('SUCCESS!');
+                }).catch(error => {
+                    console.log('FAILED...', error);
+                });
+            });
+        });
+    </script> -->
+
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+    // Initialize EmailJS (used by `main.js` to send the form)
+    emailjs.init("5o69irNLQle-aAx2a");
+</script>
+
+    
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        accent: '#3b82f6',
+                        'dark-surface': '#111111',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-black text-white font-sans antialiased">
+
+    <nav class="fixed w-full z-50 bg-black/90 backdrop-blur-md border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+
+                <div class="flex-shrink-0">
+                    <a href="#home" class="text-2xl font-bold tracking-tighter">AKJ<span
+                            class="text-blue-500">.</span></a>
+                </div>
+
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home"
+                            class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">Home</a>
+                        <a href="#about"
+                            class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">About</a>
+                        <a href="#services"
+                            class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">Services</a>
+                        <a href="#portfolio"
+                            class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">Portfolio</a>
+                        <a href="#testimonials"
+                            class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">Testimonials</a>
+                        <a href="#contact"
+                            class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">Contact</a>
+                    </div>
+                </div>
+
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white p-2 focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu"
+            class="hidden md:hidden bg-dark-surface border-b border-gray-800 absolute w-full top-20 left-0">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" onclick="toggleMobileMenu()"
+                    class="block text-gray-300 hover:text-white hover:bg-gray-800 px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="#about" onclick="toggleMobileMenu()"
+                    class="block text-gray-300 hover:text-white hover:bg-gray-800 px-3 py-2 rounded-md text-base font-medium">About</a>
+                <a href="#services" onclick="toggleMobileMenu()"
+                    class="block text-gray-300 hover:text-white hover:bg-gray-800 px-3 py-2 rounded-md text-base font-medium">Services</a>
+                <a href="#portfolio" onclick="toggleMobileMenu()"
+                    class="block text-gray-300 hover:text-white hover:bg-gray-800 px-3 py-2 rounded-md text-base font-medium">Portfolio</a>
+                <a href="#testimonials" onclick="toggleMobileMenu()"
+                    class="block text-gray-300 hover:text-white hover:bg-gray-800 px-3 py-2 rounded-md text-base font-medium">Testimonials</a>
+                <a href="#blog" onclick="toggleMobileMenu()"
+                    class="block text-gray-300 hover:text-white hover:bg-gray-800 px-3 py-2 rounded-md text-base font-medium">Blog</a>
+                <a href="#contact" onclick="toggleMobileMenu()"
+                    class="block text-gray-300 hover:text-white hover:bg-gray-800 px-3 py-2 rounded-md text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-20">
+
+        <section id="home" class="min-h-screen flex flex-col justify-center relative overflow-hidden">
+
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl -z-10"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl -z-10"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-20">
+                <p class="text-blue-500 font-semibold tracking-wide uppercase mb-4">Hello, I'm ANANTHAKRISHNAN</p>
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                    Building ideas into reality, <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">One line at
+                        a time.</span>
+                </h1>
+                <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-10">
+                    Emerging Full Stack Developer driven by curiosity,
+                    currently focused on responsive design and modern web architecture
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="#portfolio"
+                        class="px-8 py-3 bg-white text-black font-semibold rounded-full hover:bg-gray-200 transition duration-300 flex items-center justify-center">
+                        View Work
+                    </a>
+                    <a href="#contact"
+                        class="px-8 py-3 border border-gray-700 text-white font-semibold rounded-full hover:border-blue-500 hover:text-blue-500 transition duration-300 flex items-center justify-center">
+                        Contact Me
+                    </a>
+                </div>
+            </div>
+
+        </section>
+
+        <section id="about" class="py-20 border-t border-gray-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">About Me</h2>
+                    <div class="w-20 h-1 bg-blue-500 mx-auto"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+
+                    <div class="relative">
+                        <img src="images/dp.webp.webp" alt="Profile"
+                            class="rounded-lg shadow-2xl w-full object-cover h-[500px]">
+                        <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-blue-300 rounded-lg -z-10 hidden md:block">
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4">Future Engineer shaping Digital Ideas</h3>
+                        <p class="text-gray-400 mb-6 leading-relaxed">
+                            I’m an aspiring developer passionate about the intersection of design and technology.
+                            Currently,
+                            I’m learning the fundamentals of web development, exploring HTML, CSS,
+                            and Bootstrap to build creative and responsive layouts.
+                        </p>
+                        <p class="text-gray-400 mb-8 leading-relaxed">
+                            My journey is just beginning, but I’m excited to grow through hands‑on projects, continuous
+                            learning, and experimenting with new ideas.
+                            Outside of coding, I enjoy exploring creative outlets that inspire fresh perspectives in my
+                            work.
+                        </p>
+
+                        <h4 class="text-xl font-semibold mb-4">Tech Stack</h4>
+                        <div class="flex flex-wrap gap-3">
+                            <span
+                                class="px-4 py-2 bg-gray-900 border border-gray-700 rounded-full text-sm text-gray-300">C</span>
+                            <span
+                                class="px-4 py-2 bg-gray-900 border border-gray-700 rounded-full text-sm text-gray-300">Java</span>
+                            <span
+                                class="px-4 py-2 bg-gray-900 border border-gray-700 rounded-full text-sm text-gray-300">HTML</span>
+                            <span
+                                class="px-4 py-2 bg-gray-900 border border-gray-700 rounded-full text-sm text-gray-300">CSS</span>
+                            <span
+                                class="px-4 py-2 bg-gray-900 border border-gray-700 rounded-full text-sm text-gray-300">BOOTSTRAP
+                            </span>
+
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="py-20 bg-dark-surface border-t border-gray-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">My Services</h2>
+                    <p class="text-gray-400 max-w-2xl mx-auto">Specialized solutions tailored to your business needs.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                    <div
+                        class="bg-black p-8 rounded-lg border border-gray-800 hover:border-blue-500 transition duration-300 group">
+                        <div
+                            class="w-14 h-14 bg-blue-900/30 rounded-lg flex items-center justify-center mb-6 text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition">
+                            <i class="fas fa-code text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Web Development</h3>
+                        <p class="text-gray-400 leading-relaxed">
+                            Building responsive, high-performance websites using the latest technologies like HTML,CSS
+                            AND BOOTSTRAP.
+                        </p>
+                    </div>
+
+                    <div
+                        class="bg-black p-8 rounded-lg border border-gray-800 hover:border-purple-500 transition duration-300 group">
+                        <div
+                            class="w-14 h-14 bg-purple-900/30 rounded-lg flex items-center justify-center mb-6 text-purple-400 group-hover:bg-purple-600 group-hover:text-white transition">
+                            <i class="fas fa-tools text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Maintenance</h3>
+                        <p class="text-gray-400 leading-relaxed">
+                            Ongoing support, security updates, and performance monitoring to keep your digital assets
+                            running smoothly.
+                        </p>
+                    </div>
+
+                    <div
+                        class="bg-black p-8 rounded-lg border border-gray-800 hover:border-green-500 transition duration-300 group">
+                        <div
+                            class="w-14 h-14 bg-green-900/30 rounded-lg flex items-center justify-center mb-6 text-green-400 group-hover:bg-green-600 group-hover:text-white transition">
+                            <i class="fas fa-database text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Backend Systems</h3>
+                        <p class="text-gray-400 leading-relaxed">
+                            Designing robust RESTful APIs and database architectures that scale with your growing user
+                            base.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PORTFOLIO SECTION -->
+        <section id="portfolio" class="py-20 border-t border-gray-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">My Portfolio</h2>
+                    <p class="text-gray-400">A selection of my recent projects.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Project Cards -->
+                    <div class="group relative overflow-hidden rounded-lg bg-gray-900">
+                        <img src="images/images.webp.webp" alt="Dashboard"
+                            class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500 opacity-80 group-hover:opacity-100">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent flex flex-col items-center justify-center p-6 translate-y-2 group-hover:translate-y-0 transition duration-300">
+                            <span class="text-blue-400 text-sm font-semibold mb-2">Facebook</span>
+                            <h3 class="text-xl font-bold text-white mb-2">Login Page</h3>
+                        </div>
+                    </div>
+
+                    <div class="group relative overflow-hidden rounded-lg bg-gray-900">
+                        <img src="images/steam.webp.webp" alt="E-commerce"
+                            class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500 opacity-80 group-hover:opacity-100">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent flex flex-col items-center justify-center p-6 translate-y-2 group-hover:translate-y-0 transition duration-300">
+                            <span class="text-purple-400 text-sm font-semibold mb-2">Steam</span>
+                            <h3 class="text-xl font-bold text-white mb-2">Home Page</h3>
+
+                        </div>
+                    </div>
+
+                    <div class="group relative overflow-hidden rounded-lg bg-gray-900">
+                        <img src="images/rog.webp.webp" alt="App"
+                            class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500 opacity-80 group-hover:opacity-100">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent flex flex-col items-center justify-center p-6 translate-y-2 group-hover:translate-y-0 transition duration-300">
+                            <span class="text-pink-400 text-sm font-semibold mb-2">Rog</span>
+                            <h3 class="text-xl font-bold text-white mb-2">Home Page</h3>
+
+                        </div>
+                    </div>
+
+                    <div class="group relative overflow-hidden rounded-lg bg-gray-900">
+                        <img src="images/PhotoshopPreview_Image.webp.webp" alt="Abstract"
+                            class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500 opacity-80 group-hover:opacity-100">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent flex flex-col items-center justify-center p-6 translate-y-2 group-hover:translate-y-0 transition duration-300">
+                            <span class="text-green-400 text-sm font-semibold mb-2">Loading..</span>
+                            <h3 class="text-xl font-bold text-white mb-2">Upcoming Projects</h3>
+
+                        </div>
+                    </div>
+
+                    <div class="group relative overflow-hidden rounded-lg bg-gray-900">
+                        <img src="images/PhotoshopPreview_Image (1).webp.webp" alt="Security"
+                            class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500 opacity-80 group-hover:opacity-100">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent flex flex-col items-center justify-center p-6 translate-y-2 group-hover:translate-y-0 transition duration-300">
+                            <span class="text-green-400 text-sm font-semibold mb-2">Loading..</span>
+                            <h3 class="text-xl font-bold text-white mb-2">Upcoming Projects</h3>
+
+                        </div>
+                    </div>
+
+                    <div class="group relative overflow-hidden rounded-lg bg-gray-900">
+                        <img src="images/PhotoshopPreview_Image.webp.webp" alt="Travel"
+                            class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500 opacity-80 group-hover:opacity-100">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent flex flex-col items-center justify-center p-6 translate-y-2 group-hover:translate-y-0 transition duration-300">
+                            <span class="text-green-400 text-sm font-semibold mb-2">Loading..</span>
+                            <h3 class="text-xl font-bold text-white mb-2">Upcoming Projects</h3>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS SECTION -->
+        <section id="testimonials" class="py-20 bg-dark-surface border-t border-gray-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">What Clients Say</h2>
+                    <p class="text-gray-400 max-w-2xl mx-auto">Don't just take my word for it. Here's what others have
+                        to say.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Testimonial Cards -->
+                    <div class="bg-black p-8 rounded-lg border border-gray-800 relative">
+                        <i class="fas fa-quote-left text-4xl text-gray-800 absolute top-4 left-4 -z-0"></i>
+                        <div class="relative z-10">
+                            <p class="text-gray-300 mb-6 italic leading-relaxed">
+                                "Alex is a rare breed of developer who understands both the technical and design aspects
+                                of building a product. The new dashboard he built for us increased user engagement by
+                                40%."
+                            </p>
+                            <div class="flex items-center">
+                                <img src="images/abhijit.webp.webp" alt="Client 1"
+                                    class="w-12 h-12 rounded-full object-cover mr-4">
+                                <div>
+                                    <h4 class="font-bold text-white">Abhijit S Nair</h4>
+                                    <p class="text-sm text-blue-500">.NET Student,Brototype</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-black p-8 rounded-lg border border-gray-800 relative">
+                        <i class="fas fa-quote-left text-4xl text-gray-800 absolute top-4 left-4 -z-0"></i>
+                        <div class="relative z-10">
+                            <p class="text-gray-300 mb-6 italic leading-relaxed">
+                                "Working with Alex was a seamless experience. He communicated clearly throughout the
+                                process and delivered the project two weeks ahead of schedule. Highly recommended!"
+                            </p>
+                            <div class="flex items-center">
+                                <img src="images/ZAIN.Webp.webp" alt="Client 2"
+                                    class="w-12 h-12 rounded-full object-cover mr-4">
+                                <div>
+                                    <h4 class="font-bold text-white">Zain Shahir</h4>
+                                    <p class="text-sm text-blue-500">Mern Stack Student,Brototype</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-black p-8 rounded-lg border border-gray-800 relative">
+                        <i class="fas fa-quote-left text-4xl text-gray-800 absolute top-4 left-4 -z-0"></i>
+                        <div class="relative z-10">
+                            <p class="text-gray-300 mb-6 italic leading-relaxed">
+                                "The attention to detail Alex puts into his code is unmatched. Our platform is now
+                                faster, more secure, and fully accessible thanks to his expertise in modern web
+                                standards."
+                            </p>
+                            <div class="flex items-center">
+                                <img src="images/ayush.webp.webp" alt="Client 3"
+                                    class="w-12 h-12 rounded-full object-cover mr-4">
+                                <div>
+                                    <h4 class="font-bold text-white">Ayush Krishna</h4>
+                                    <p class="text-sm text-blue-500">Mern Stack Student,Brototype</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="py-20 bg-dark-surface border-t border-gray-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <!-- Contact Info -->
+                    <div>
+                        <h2 class="text-3xl md:text-4xl font-bold mb-6">Let's Work Together</h2>
+                        <p class="text-gray-400 mb-8 leading-relaxed">
+                            Have a project in mind? Looking for a partner to help build your next digital product?
+                            Fill out the form or send me an email directly. I usually respond within 24 hours.
+                        </p>
+
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 bg-gray-800 p-3 rounded-lg text-blue-500">
+                                    <i class="fas fa-envelope fa-lg"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="text-lg font-semibold text-white">Email</h4>
+                                    <p class="text-gray-400">ananthuakj@gmail.com</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 bg-gray-800 p-3 rounded-lg text-blue-500">
+                                    <i class="fas fa-phone-alt fa-lg"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="text-lg font-semibold text-white">Phone</h4>
+                                    <p class="text-gray-400">+91 9778216011</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 bg-gray-800 p-3 rounded-lg text-blue-500">
+                                    <i class="fas fa-map-marker-alt fa-lg"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="text-lg font-semibold text-white">Location</h4>
+                                    <p class="text-gray-400">Alappuzha, Kerala</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Enquiry Form -->
+                    <div class="bg-black p-8 rounded-lg border border-gray-800">
+                        <h3 class="text-xl font-bold mb-6">Send a Message</h3>
+                        <form id="contactForm">
+
+                            <div class="mb-4">
+                                <label for="name" class="block text-sm font-medium text-gray-400 mb-2">Name</label>
+                                    <input type="text" id="name" name="user_name"
+                                        class="w-full bg-dark-surface border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-500 transition"
+                                        placeholder="Elon Musk">
+                                <p id="nameError" class="text-red-500 text-xs mt-1 hidden">Name is required</p>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="email" class="block text-sm font-medium text-gray-400 mb-2">Email</label>
+                                <input type="email" id="email" name="user_email"
+                                    class="w-full bg-dark-surface border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-500 transition"
+                                    placeholder="elon@example.com">
+                                <p id="emailError" class="text-red-500 text-xs mt-1 hidden">Valid email is required</p>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="subject"
+                                    class="block text-sm font-medium text-gray-400 mb-2">Subject</label>
+                                <select id="subject" name="subject"
+                                    class="w-full bg-dark-surface border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-500 transition">
+                                    <option value="">Select a topic</option>
+                                    <option value="project">Project Enquiry</option>
+                                    <option value="hiring">Job Opportunity</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-6">
+                                <label for="message"
+                                    class="block text-sm font-medium text-gray-400 mb-2">Message</label>
+                                <textarea id="message" name="message" rows="4"
+                                    class="w-full bg-dark-surface border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-500 transition"
+                                    placeholder="Tell me about your project..."></textarea>
+                                <p id="messageError" class="text-red-500 text-xs mt-1 hidden">Message is required</p>
+                            </div>
+
+                            <button type="submit" id="submitBtn"
+                                class="w-full bg-white text-black font-bold py-3 rounded-lg hover:bg-gray-200 transition duration-300 flex justify-center items-center">
+                                <span>Send Message</span>
+                            </button>
+                        </form>
+                                        <div id="formSuccess"
+                                            class="hidden mt-4 p-4 bg-green-900/30 border border-green-800 rounded-lg text-green-400 text-center">
+                                            <i class="fas fa-check-circle mr-2"></i> Message sent successfully! I'll be in touch.
+                                        </div>
+                                        <div id="formError"
+                                            class="hidden mt-4 p-4 bg-red-900/30 border border-red-800 rounded-lg text-red-400 text-center">
+                                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark-surface border-t border-gray-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-1">
+                    <span class="text-2xl font-bold tracking-tighter">AKJ<span class="text-blue-500">.</span></span>
+                    <p class="mt-4 text-gray-400 text-sm leading-relaxed">
+                        Building digital experiences with precision and passion. Focusing on performance, accessibility,
+                        and modern aesthetics.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 text-white">Quick Links</h3>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#portfolio" class="hover:text-blue-500 transition">Projects</a></li>
+                        <li><a href="#testimonials" class="hover:text-blue-500 transition">Testimonials</a></li>
+                        <li><a href="#about" class="hover:text-blue-500 transition">About</a></li>
+                        <li><a href="#services" class="hover:text-blue-500 transition">Services</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 text-white">Contact</h3>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><i class="fas fa-envelope mr-2"></i> ananthuakj@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt mr-2"></i> Alappuzha, Kerala</li>
+                        <li><i class="fas fa-phone mr-2"></i> +91 9778216011</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 text-white">Follow Me</h3>
+                    <div class="flex space-x-4">
+                        <a href="https://github.com/ananthuakj"
+                            class="text-gray-400 hover:text-white transition transform hover:scale-110"><i
+                                class="fab fa-github fa-lg"></i></a>
+                        <a href="https://www.linkedin.com/in/ananthakrishnan-j-266480381"
+                            class="text-gray-400 hover:text-blue-600 transition transform hover:scale-110"><i
+                                class="fab fa-linkedin fa-lg"></i></a>
+                        <a href="https://www.instagram.com/__ananthakrishnan_j?igsh=MWpha2ZoejRlM2txcw=="
+                            class="text-gray-400 hover:text-pink-500 transition transform hover:scale-110"><i
+                                class="fab fa-instagram fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-gray-800 text-center text-gray-500 text-sm">
+                <p>&copy; 2026 Ananthakrishnan .J All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Minimal JavaScript -->
+    <script src="main.js"></script>
+</body>
+
+</html>
